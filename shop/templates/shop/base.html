@@ -20,6 +20,7 @@
                    400:'#b9a899', 500:'#8a3b1e', 600:'#7a3418', 700:'#5e2712',
                    800:'#421b0c', 900:'#2a1107' },
           gold: { 400:'#f0b060', 500:'#c77a2e', 600:'#b8651f' },
+          pastel: { 100: '#dcfce7', 500: '#86efac', 600: '#4ade80', 700: '#16a34a' },
         },
         fontFamily: {
           serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -39,14 +40,12 @@
 <style>
   :root { color-scheme: light; }
   body { -webkit-font-smoothing: antialiased; }
-  /* Dark mode */
   @media (prefers-color-scheme: dark) {
     :root { color-scheme: dark; }
     html { background:#16110e; }
     body { background:#16110e; color:#f6ece2; }
     .dark\:invert-natural { filter: invert(1) hue-rotate(180deg); }
   }
-  /* Scrollbar */
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { background:#c77a2e; border-radius:8px; }
   ::-webkit-scrollbar-track { background:transparent; }
@@ -55,7 +54,7 @@
 </head>
 <body class="bg-cream text-ink font-sans antialiased dark:bg-[#16110e] dark:text-[#f6ece2]">
 
-<!-- SVG Sprite global -->
+<!-- SVG Sprite global (UNIQUEMENT POUR LA BOUTEILLE DE FOND) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g" x1="0" x2="1">
@@ -64,6 +63,7 @@
       <stop offset="1" stop-color="#8a3b1e"/>
     </linearGradient>
   </defs>
+  <!-- Le symbole pour les cartes produits (sans le texte, juste la forme) -->
   <symbol id="bottle" viewBox="0 0 100 130">
     <rect x="30" y="2" width="40" height="10" fill="url(#g)"/>
     <rect x="22" y="18" width="14" height="10" fill="url(#g)"/>
@@ -80,10 +80,10 @@
 <header class="sticky top-0 z-40 bg-cream/80 dark:bg-[#16110e]/80 backdrop-blur-md border-b border-earth-200 dark:border-[#3a2e26]">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex items-center justify-between h-20 gap-6">
-      <!-- Brand -->
+      
+      <!-- Brand : ON UTILISE L'IMAGE ICI -->
       <a href="{% url 'home' %}" class="flex items-center gap-3 shrink-0">
-        <svg class="w-7 h-9"><use href="#bottle"/></svg>
-        <span class="font-serif text-2xl font-semibold tracking-wide text-earth-500 dark:text-gold-400">Daily&nbsp;Perfume</span>
+        <img src="{% static 'shop/logo.png' %}" alt="Daily Perfume Logo" class="h-16 w-auto object-contain">
       </a>
 
       <!-- Desktop nav -->
@@ -125,7 +125,6 @@
           <span class="hidden sm:inline">Panier</span>
           {% if cart_count %}<span class="absolute -top-1 -right-1 bg-gold-grad text-white text-[10px] font-semibold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1">{{ cart_count }}</span>{% endif %}
         </a>
-        <!-- Burger mobile -->
         <button id="menuBtn" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink/20 dark:border-[#3a2e26]" aria-label="Menu">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -153,9 +152,15 @@
 {% if messages %}
 <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-6">
   {% for m in messages %}
-  <div class="flex items-start gap-3 p-4 mb-3 border-l-4 {% if 'error' in m.tags %}border-red-500 bg-red-50 dark:bg-red-900/20{% else %}border-gold-500 bg-earth-100 dark:bg-[#2a221c]{% endif %} rounded-r">
-    <svg class="w-5 h-5 shrink-0 mt-0.5 {% if 'error' in m.tags %}text-red-600{% else %}text-gold-500{% endif %}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-    <p class="text-sm">{{ m }}</p>
+  <div class="flex items-start gap-3 p-4 mb-3 border-l-4 
+              {% if 'error' in m.tags %}border-red-500 bg-red-50 dark:bg-red-900/20
+              {% else %}border-pastel-600 bg-pastel-100 dark:bg-pastel-900/20{% endif %} rounded-r">
+    <svg class="w-5 h-5 shrink-0 mt-0.5 
+                {% if 'error' in m.tags %}text-red-600{% else %}text-pastel-600{% endif %}" 
+         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+    </svg>
+    <p class="text-sm font-medium {% if 'error' in m.tags %}text-red-800 dark:text-red-200{% else %}text-pastel-700 dark:text-pastel-300{% endif %}">{{ m }}</p>
   </div>
   {% endfor %}
 </div>
@@ -168,9 +173,9 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
       <div class="lg:col-span-2">
-        <a href="{% url 'home' %}" class="flex items-center gap-3 mb-4">
-          <svg class="w-7 h-9"><use href="#bottle"/></svg>
-          <span class="font-serif text-2xl font-semibold text-earth-500 dark:text-gold-400">Daily Perfume</span>
+        <!-- ON UTILISE L'IMAGE ICI AUSSI -->
+        <a href="{% url 'home' %}" class="inline-block mb-4">
+          <img src="{% static 'shop/logo.png' %}" alt="Daily Perfume Logo" class="h-20 w-auto object-contain">
         </a>
         <p class="text-sm text-ink/60 dark:text-[#b9a899] max-w-sm leading-relaxed">
           Maison de parfums tunisienne. Des fragrances choisies pour leur tenue et leur sillage, livrées partout en Tunisie.
@@ -195,14 +200,13 @@
     </div>
     <div class="mt-12 pt-8 border-t border-earth-200 dark:border-[#3a2e26] flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-ink/50 dark:text-[#b9a899]">
       <p>© {% now "Y" %} Daily Perfume · Tunisie. Tous droits réservés.</p>
-     
     </div>
   </div>
 </footer>
 
 <!-- WhatsApp floating -->
 <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener"
-   class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 bg-[#1f8f4e] hover:bg-[#16713d] text-white pl-4 pr-5 py-3 rounded-full shadow-xl shadow-green-900/30 transition-all hover:scale-105 font-medium text-sm">
+   class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe57] text-white pl-4 pr-5 py-3 rounded-full shadow-xl shadow-green-900/30 transition-all hover:scale-105 font-medium text-sm">
   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01a7.94 7.94 0 0 0 5.55-13.56zM12.05 18.5a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.49.65.66-2.43-.16-.25a6.6 6.6 0 1 1 12.24-3.5 6.6 6.6 0 0 1-6.65 6.59zm3.62-4.94c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.63.77-.12.13-.23.15-.43.05-.2-.1-.84-.31-1.6-.99-.6-.53-1-1.19-1.12-1.39-.12-.2-.01-.31.09-.41.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.45-1.08-.62-1.48-.16-.39-.33-.34-.45-.34l-.39-.01c-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.66 0 .98.72 1.93.82 2.06.1.13 1.41 2.15 3.42 3.02.48.21.85.33 1.14.42.48.15.92.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.08-.18-.13-.38-.23z"/></svg>
   <span class="hidden sm:inline">Conseil WhatsApp</span>
 </a>

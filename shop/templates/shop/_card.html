@@ -1,9 +1,16 @@
 <article class="group flex flex-col">
-  <a href="{% url 'catalogue' %}?q={{ p.name|urlencode }}" class="relative block aspect-[3/4] overflow-hidden bg-earth-50 dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] rounded-sm mb-4">
-    {% if p.stock > 0 and p.stock <= 3 %}
-    <span class="absolute top-3 left-3 z-10 text-[10px] font-semibold tracking-wide uppercase bg-gold-grad text-white px-2.5 py-1 rounded-full">Plus que {{ p.stock }}</span>
+  <a href="{% url 'catalogue' %}?q={{ p.name|urlencode }}" class="relative block aspect-[3/4] overflow-hidden bg-earth-50 dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] rounded-sm mb-4 transition-colors hover:border-pastel-500">
+    
+    <!-- Badges de stock -->
+    {% if p.stock > 3 %}
+      <!-- Nouveau badge vert : En stock -->
+      <span class="absolute top-3 left-3 z-10 text-[10px] font-semibold tracking-wide uppercase bg-pastel-100 text-pastel-700 px-2.5 py-1 rounded-full border border-pastel-500">
+        En stock
+      </span>
+    {% elif p.stock > 0 and p.stock <= 3 %}
+      <span class="absolute top-3 left-3 z-10 text-[10px] font-semibold tracking-wide uppercase bg-gold-grad text-white px-2.5 py-1 rounded-full">Plus que {{ p.stock }}</span>
     {% elif p.stock < 1 %}
-    <span class="absolute top-3 left-3 z-10 text-[10px] font-semibold tracking-wide uppercase bg-ink/70 text-white px-2.5 py-1 rounded-full">Épuisé</span>
+      <span class="absolute top-3 left-3 z-10 text-[10px] font-semibold tracking-wide uppercase bg-ink/70 text-white px-2.5 py-1 rounded-full">Épuisé</span>
     {% endif %}
 
     {% if p.image %}
@@ -16,7 +23,7 @@
   </a>
 
   <div class="flex flex-col flex-1">
-    <h3 class="font-serif text-xl font-medium leading-tight">{{ p.name }}</h3>
+    <h3 class="font-serif text-xl font-medium leading-tight group-hover:text-pastel-600 transition-colors">{{ p.name }}</h3>
     {% if p.subtitle %}<p class="text-xs text-ink/50 dark:text-[#b9a899] mt-0.5">{{ p.subtitle }}</p>{% endif %}
     {% if p.notes %}<p class="text-xs text-ink/40 dark:text-[#b9a899]/70 mt-1 italic line-clamp-1">{{ p.notes }}</p>{% endif %}
 
@@ -27,7 +34,9 @@
     <form method="post" action="{% url 'cart_add' p.pk %}" class="mt-auto">
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <button class="w-full py-3 text-sm font-medium bg-ink text-cream dark:bg-gold-grad hover:bg-earth-500 dark:hover:opacity-90 rounded-full transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+      
+      <!-- Bouton d'ajout : Au survol, il devient vert pastel pour montrer que l'action est positive -->
+      <button class="w-full py-3 text-sm font-medium bg-ink text-cream dark:bg-gold-grad hover:bg-pastel-600 dark:hover:bg-pastel-600 hover:text-white rounded-full transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
               {% if p.stock < 1 %}disabled{% endif %}>
         {% if p.stock < 1 %}Épuisé{% else %}Ajouter au panier{% endif %}
       </button>
