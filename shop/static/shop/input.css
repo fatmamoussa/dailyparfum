@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Styles custom ici si besoin (scrollbar, etc.) */

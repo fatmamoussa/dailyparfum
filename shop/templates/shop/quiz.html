@@ -1,0 +1,28 @@
+{% extends "shop/base.html" %}
+{% block title %}Trouver mon parfum — Daily Perfume{% endblock %}
+{% block content %}
+
+<div class="max-w-xl mx-auto px-6 lg:px-8 py-16">
+  <div class="text-center mb-10">
+    <span class="text-xs font-medium tracking-[0.2em] uppercase text-gold-500">Conseil personnalisé</span>
+    <h1 class="font-serif text-4xl lg:text-5xl font-medium mt-2">Trouver mon parfum</h1>
+    <p class="text-ink/60 dark:text-[#b9a899] mt-3">Trois questions, et nous vous montrons les parfums qui vous correspondent.</p>
+  </div>
+
+  <form method="get" class="bg-earth-50 dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] p-6 lg:p-8 space-y-5">
+    {% for f in form %}
+    <div>
+      <label for="{{ f.id_for_label }}" class="block text-sm font-medium mb-2">{{ f.label }}</label>
+      <div class="[&_input]:w-full [&_input]:px-4 [&_input]:py-3 [&_input]:bg-cream dark:[&_input]:bg-[#16110e] [&_input]:border [&_input]:border-earth-200 dark:[&_input]:border-[#3a2e26] [&_input]:rounded-sm [&_input]:text-sm [&_input]:focus:border-gold-500 [&_input]:focus:ring-2 [&_input]:focus:ring-gold-500/20 [&_input]:outline-none [&_input]:transition [&_select]:w-full [&_select]:px-4 [&_select]:py-3 [&_select]:bg-cream dark:[&_select]:bg-[#16110e] [&_select]:border [&_select]:border-earth-200 dark:[&_select]:border-[#3a2e26] [&_select]:rounded-sm [&_select]:text-sm [&_select]:focus:border-gold-500 [&_select]:focus:ring-2 [&_select]:focus:ring-gold-500/20 [&_select]:outline-none [&_select]:transition">
+        {{ f }}
+      </div>
+    </div>
+    {% endfor %}
+
+    <button class="w-full inline-flex items-center justify-center gap-2 bg-gold-grad hover:opacity-90 text-white font-medium px-8 py-4 rounded-full transition shadow-lg shadow-earth-500/20">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 21-4-4"/><circle cx="11" cy="11" r="7"/></svg>
+      Voir mes parfums
+    </button>
+  </form>
+</div>
+{% endblock %}

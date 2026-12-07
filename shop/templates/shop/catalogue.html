@@ -1,0 +1,88 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ title }} — Daily Perfume{% endblock %}
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+
+  <!-- Header -->
+  <div class="mb-10">
+    <span class="text-xs font-medium tracking-[0.2em] uppercase text-gold-500">Catalogue</span>
+    <h1 class="font-serif text-4xl lg:text-5xl font-medium mt-2">{{ title }}</h1>
+  </div>
+
+  <!-- Chips -->
+  {% if chips %}
+  <div class="flex flex-wrap gap-2 mb-8">
+    {% for c in chips %}
+    <a href="?{{ c.qs }}"
+       class="inline-flex items-center px-5 py-2 text-sm font-medium rounded-full border transition
+       {% if c.on %}bg-gold-grad text-white border-transparent shadow-lg shadow-earth-500/20{% else %}border-earth-200 dark:border-[#3a2e26] bg-earth-50 dark:bg-[#211a15] hover:border-gold-500 hover:text-gold-500{% endif %}">
+      {{ c.label }}
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Filtres -->
+  <form method="get" class="bg-earth-50 dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] p-4 lg:p-5 mb-10 flex flex-col lg:flex-row gap-3">
+    <div class="relative flex-1 min-w-[200px]">
+      <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/40 dark:text-[#b9a899]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      <input type="search" name="q" value="{{ g.q }}" placeholder="Rechercher un parfum"
+             class="w-full pl-11 pr-4 py-3 bg-cream dark:bg-[#16110e] border border-earth-200 dark:border-[#3a2e26] rounded-sm text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition">
+    </div>
+
+    <select name="type" class="px-4 py-3 bg-cream dark:bg-[#16110e] border border-earth-200 dark:border-[#3a2e26] rounded-sm text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition min-w-[160px]">
+      <option value="">Tous les produits</option>
+      {% for v,l in types %}<option value="{{ v }}" {% if g.type == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+
+    <!-- ✅ Select cat corrigé : option vide + optgroups -->
+    <select name="cat" class="px-4 py-3 bg-cream dark:bg-[#16110e] border border-earth-200 dark:border-[#3a2e26] rounded-sm text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition min-w-[160px]">
+      <option value="">Toutes les catégories</option>
+
+      <optgroup label="Catégories">
+        {% for v,l in categories %}
+          <option value="{{ v }}" {% if g.cat == v %}selected{% endif %}>{{ l }}</option>
+        {% endfor %}
+      </optgroup>
+
+      <optgroup label="Sélections">
+        <option value="new" {% if g.cat == "new" %}selected{% endif %}>Nouveautés</option>
+      </optgroup>
+    </select>
+
+    <select name="fam" class="px-4 py-3 bg-cream dark:bg-[#16110e] border border-earth-200 dark:border-[#3a2e26] rounded-sm text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition min-w-[160px]">
+      <option value="">Toutes les familles</option>
+      {% for v,l in families %}<option value="{{ v }}" {% if g.fam == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+
+    <select name="max" class="px-4 py-3 bg-cream dark:bg-[#16110e] border border-earth-200 dark:border-[#3a2e26] rounded-sm text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition min-w-[140px]">
+      <option value="">Tous les prix</option>
+      <option value="60" {% if g.max == "60" %}selected{% endif %}>Jusqu’à 60 DT</option>
+      <option value="90" {% if g.max == "90" %}selected{% endif %}>Jusqu’à 90 DT</option>
+      <option value="150" {% if g.max == "150" %}selected{% endif %}>Jusqu’à 150 DT</option>
+    </select>
+
+    <select name="sort" class="px-4 py-3 bg-cream dark:bg-[#16110e] border border-earth-200 dark:border-[#3a2e26] rounded-sm text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition min-w-[160px]">
+      <option value="">Plus récents</option>
+      <option value="asc" {% if g.sort == "asc" %}selected{% endif %}>Prix croissant</option>
+      <option value="desc" {% if g.sort == "desc" %}selected{% endif %}>Prix décroissant</option>
+    </select>
+
+    <button class="px-6 py-3 bg-gold-grad hover:opacity-90 text-white text-sm font-medium rounded-sm transition shrink-0">Filtrer</button>
+  </form>
+
+  <!-- Grille produits -->
+  {% if products %}
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
+    {% for p in products %}{% include "shop/_card.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-20">
+    <p class="text-ink/60 dark:text-[#b9a899] mb-6">Aucun parfum ne correspond à vos critères.</p>
+    <a href="{% url 'catalogue' %}" class="inline-flex items-center gap-2 bg-gold-grad text-white font-medium px-8 py-3.5 rounded-full hover:opacity-90 transition">Voir tout le catalogue</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "shop/base.html" %}
+{% block title %}Panier — Daily Perfume{% endblock %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto px-6 lg:px-8 py-12">
+
+  <div class="mb-10">
+    <span class="text-xs font-medium tracking-[0.2em] uppercase text-gold-500">Étape 1/2</span>
+    <h1 class="font-serif text-4xl lg:text-5xl font-medium mt-2">Votre panier</h1>
+  </div>
+
+  {% if lines %}
+  <div class="bg-earth-50 dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] divide-y divide-earth-200 dark:divide-[#3a2e26] mb-8">
+    {% for l in lines %}
+    <div class="p-5 flex items-center gap-4">
+      <div class="w-16 h-20 rounded-sm bg-cream dark:bg-[#16110e] grid place-items-center overflow-hidden shrink-0">
+        {% if l.product.image %}
+          <img src="{{ l.product.image.url }}" alt="{{ l.product.name }}" class="w-full h-full object-cover">
+        {% else %}
+          <svg class="w-8"><use href="#bottle"/></svg>
+        {% endif %}
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <h3 class="font-serif text-lg font-medium leading-tight truncate">{{ l.product.name }}</h3>
+        <p class="text-sm text-ink/60 dark:text-[#b9a899] mt-0.5">{{ l.product.price|floatformat:"-2" }} DT</p>
+      </div>
+
+      <form class="flex items-center gap-2" method="post" action="{% url 'cart_update' l.product.pk %}">
+        {% csrf_token %}
+        <div class="flex items-center border border-earth-200 dark:border-[#3a2e26] rounded-full overflow-hidden">
+          <button name="action" value="minus" aria-label="Moins" class="w-9 h-9 flex items-center justify-center hover:bg-earth-100 dark:hover:bg-[#2a221c] transition">−</button>
+          <span class="w-8 text-center text-sm font-medium">{{ l.qty }}</span>
+          <button name="action" value="plus" aria-label="Plus" class="w-9 h-9 flex items-center justify-center hover:bg-earth-100 dark:hover:bg-[#2a221c] transition">+</button>
+        </div>
+        <button name="action" value="remove" class="text-xs text-ink/50 dark:text-[#b9a899] underline hover:text-red-600 transition ml-1" aria-label="Retirer">Retirer</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Totaux -->
+  <div class="bg-earth-50 dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] p-6 mb-8 space-y-3">
+    <div class="flex justify-between text-sm">
+      <span class="text-ink/60 dark:text-[#b9a899]">Sous-total</span>
+      <span class="font-medium">{{ subtotal|floatformat:"-2" }} DT</span>
+    </div>
+    <div class="flex justify-between text-sm">
+      <span class="text-ink/60 dark:text-[#b9a899]">Livraison</span>
+      <!-- 👇 On affiche TOUJOURS le prix, plus de condition "Offerte" -->
+      <span class="font-medium">{{ shipping|floatformat:"-2" }} DT</span>
+    </div>
+    <div class="flex justify-between pt-4 border-t border-earth-200 dark:border-[#3a2e26]">
+      <span class="font-serif text-xl font-medium">Total</span>
+      <span class="font-serif text-xl font-semibold text-earth-500 dark:text-gold-400">{{ total|floatformat:"-2" }} DT</span>
+    </div>
+  </div>
+
+  <div class="flex flex-col-reverse sm:flex-row sm:justify-between gap-3">
+    <a href="{% url 'catalogue' %}" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-ink/20 dark:border-[#3a2e26] rounded-full text-sm font-medium hover:border-gold-500 hover:text-gold-500 transition">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Continuer mes achats
+    </a>
+    <a href="{% url 'checkout' %}" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-gold-grad hover:opacity-90 text-white text-sm font-medium rounded-full transition shadow-lg shadow-earth-500/20">
+      Passer la commande
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  {% else %}
+  <div class="text-center py-20">
+    <div class="w-24 h-24 rounded-full bg-earth-50 dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] grid place-items-center mx-auto mb-6">
+      <svg class="w-10 h-10 text-ink/30 dark:text-[#b9a899]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.4 12.6a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="9" cy="21" r="1.5"/><circle cx="18" cy="21" r="1.5"/></svg>
+    </div>
+    <p class="text-lg text-ink/60 dark:text-[#b9a899] mb-6">Votre panier est vide.</p>
+    <a href="{% url 'catalogue' %}" class="inline-flex items-center gap-2 bg-gold-grad text-white font-medium px-8 py-3.5 rounded-full hover:opacity-90 transition">Voir le catalogue</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

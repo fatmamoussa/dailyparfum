@@ -1,0 +1,198 @@
+/* ==========================================================================
+   DAILY PERFUME - CUSTOM ADMIN CSS (Correction finale des textes clairs)
+   ========================================================================== */
+
+:root {
+    --dp-gold: #b8860b;
+    --dp-text-main: #222222; /* Gris très foncé / Noir */
+    --dp-bg-main: #ffffff;
+    --dp-border: #e5e7eb;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #fcfcfc;
+    color: var(--dp-text-main) !important;
+}
+
+/* ==========================================================================
+   1. CORRECTION DU MENU LATÉRAL (Le problème de ta capture)
+   ========================================================================== */
+   
+/* Titres "AUTHENTIFICATION ET AUTORISATION" et "BOUTIQUE" */
+#nav-sidebar .module caption, 
+#nav-sidebar .module th, 
+#nav-sidebar .module h2 {
+    background: #f4f4f4 !important; /* Fond gris très clair */
+    color: var(--dp-text-main) !important; /* Texte foncé (Noir) */
+    font-weight: 700 !important;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* On s'assure que tous les liens du menu de gauche sont foncés */
+#nav-sidebar a {
+    color: var(--dp-text-main) !important;
+    text-decoration: none;
+}
+
+/* Effet visuel quand on est sur la page en cours (ex: Parfums) */
+#nav-sidebar .current-model a {
+    color: var(--dp-gold) !important;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   2. EN-TÊTE (HEADER) ET LOGO
+   ========================================================================== */
+#header {
+    background: var(--dp-bg-main) !important;
+    color: var(--dp-text-main) !important;
+    border-bottom: 2px solid var(--dp-gold);
+    padding: 15px 40px;
+}
+
+#header * {
+    color: var(--dp-text-main);
+}
+
+#site-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#site-name h1 {
+    margin: 0;
+}
+
+#site-name h1 a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dp-text-main) !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.admin-logo {
+    width: 24px;
+    height: 32px;
+}
+
+.admin-subtitle {
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    color: #555 !important;
+}
+
+.admin-view-site {
+    color: var(--dp-gold) !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#user-tools {
+    color: #444 !important;
+    font-weight: 500;
+}
+#user-tools a {
+    color: var(--dp-gold) !important;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   3. CONTENU PRINCIPAL & TABLEAUX
+   ========================================================================== */
+#content {
+    padding: 20px 40px;
+}
+
+#content h1 {
+    color: var(--dp-gold) !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px !important;
+}
+
+/* Titres des blocs dans la page principale */
+.module caption, 
+.module h2, 
+.inline-group h2 {
+    background: #f4f4f4 !important; 
+    color: var(--dp-text-main) !important;
+    border-bottom: 1px solid var(--dp-border) !important;
+    padding: 12px 15px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.module {
+    background: var(--dp-bg-main);
+    border-radius: 6px;
+    border: 1px solid var(--dp-border);
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+/* Forcer les textes des tableaux et des filtres à droite à être foncés */
+#changelist table tbody td, 
+#changelist table tbody th,
+#changelist table thead th,
+.module table tbody td,
+.module table tbody th,
+#changelist-filter h2,
+#changelist-filter h3,
+#changelist-filter li a {
+    color: var(--dp-text-main) !important;
+    border-bottom: 1px solid var(--dp-border);
+}
+
+/* Les liens (noms des parfums, filtres) en doré */
+#changelist table tbody a, 
+.module table tbody a,
+#changelist-filter li.selected a,
+#content .module a {
+    color: var(--dp-gold) !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   4. BOUTONS & FORMULAIRES
+   ========================================================================== */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: var(--dp-gold) !important;
+    color: #ffffff !important; /* Le seul endroit où on garde du blanc */
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+}
+
+.deletelink {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+input[type=text], input[type=password], input[type=email], input[type=url], 
+input[type=number], textarea, select, .vTextField {
+    background: var(--dp-bg-main) !important;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 14px;
+    color: var(--dp-text-main) !important;
+}
+
+input[type=text]:focus, input[type=password]:focus, input[type=email]:focus, 
+input[type=url]:focus, input[type=number]:focus, textarea:focus, select:focus, .vTextField:focus {
+    border-color: var(--dp-gold);
+    outline: none;
+}

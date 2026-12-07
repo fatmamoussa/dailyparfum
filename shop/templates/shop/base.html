@@ -1,0 +1,217 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a3b1e">
+<title>{% block title %}Daily Perfume — Maison de parfums{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#1c1511',
+          cream: '#faf5ef',
+          earth: { 50:'#faf5ef', 100:'#f3e8db', 200:'#eadfd3', 300:'#d8c3ab',
+                   400:'#b9a899', 500:'#8a3b1e', 600:'#7a3418', 700:'#5e2712',
+                   800:'#421b0c', 900:'#2a1107' },
+          gold: { 400:'#f0b060', 500:'#c77a2e', 600:'#b8651f' },
+        },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          sans: ['Jost', 'system-ui', 'sans-serif'],
+        },
+        backgroundImage: {
+          'gold-grad': 'linear-gradient(90deg,#8a3b1e 0%,#c77a2e 35%,#f0b060 55%,#b8651f 80%,#8a3b1e 100%)',
+        },
+        keyframes: {
+          fadeUp: { '0%':{opacity:'0',transform:'translateY(20px)'}, '100%':{opacity:'1',transform:'translateY(0)'} },
+        },
+        animation: { 'fade-up': 'fadeUp .7s cubic-bezier(.2,.7,.3,1) both' },
+      }
+    }
+  }
+</script>
+<style>
+  :root { color-scheme: light; }
+  body { -webkit-font-smoothing: antialiased; }
+  /* Dark mode */
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; }
+    html { background:#16110e; }
+    body { background:#16110e; color:#f6ece2; }
+    .dark\:invert-natural { filter: invert(1) hue-rotate(180deg); }
+  }
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background:#c77a2e; border-radius:8px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+</style>
+{% block head %}{% endblock %}
+</head>
+<body class="bg-cream text-ink font-sans antialiased dark:bg-[#16110e] dark:text-[#f6ece2]">
+
+<!-- SVG Sprite global -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#8a3b1e"/><stop offset=".35" stop-color="#c77a2e"/>
+      <stop offset=".55" stop-color="#f0b060"/><stop offset=".8" stop-color="#b8651f"/>
+      <stop offset="1" stop-color="#8a3b1e"/>
+    </linearGradient>
+  </defs>
+  <symbol id="bottle" viewBox="0 0 100 130">
+    <rect x="30" y="2" width="40" height="10" fill="url(#g)"/>
+    <rect x="22" y="18" width="14" height="10" fill="url(#g)"/>
+    <rect x="64" y="18" width="14" height="10" fill="url(#g)"/>
+    <path d="M4 34h92v90H80V50H24v74H4z" fill="url(#g)"/>
+    <path d="M32 58h52v40H52V88h20V66H40v34H32z" fill="url(#g)"/>
+  </symbol>
+</svg>
+
+<!-- Barre dorée -->
+<div class="h-[3px] bg-gold-grad"></div>
+
+<!-- Header sticky -->
+<header class="sticky top-0 z-40 bg-cream/80 dark:bg-[#16110e]/80 backdrop-blur-md border-b border-earth-200 dark:border-[#3a2e26]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20 gap-6">
+      <!-- Brand -->
+      <a href="{% url 'home' %}" class="flex items-center gap-3 shrink-0">
+        <svg class="w-7 h-9"><use href="#bottle"/></svg>
+        <span class="font-serif text-2xl font-semibold tracking-wide text-earth-500 dark:text-gold-400">Daily&nbsp;Perfume</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
+        <a href="{% url 'catalogue' %}?cat=new" class="hover:text-gold-500 transition-colors">Nouveautés</a>
+
+        <div class="relative group">
+          <a href="{% url 'catalogue' %}?type=parfum" class="flex items-center gap-1 hover:text-gold-500 transition-colors">
+            Parfums <svg class="w-3 h-3 opacity-60" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+          </a>
+          <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-3 min-w-[240px]">
+            <div class="bg-cream dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] shadow-2xl shadow-black/5 p-2">
+              <a href="{% url 'catalogue' %}?type=parfum&cat=Femme" class="block px-4 py-2.5 text-sm hover:bg-earth-100 dark:hover:bg-[#2a221c] rounded transition">Parfums femme</a>
+              <a href="{% url 'catalogue' %}?type=parfum&cat=Homme" class="block px-4 py-2.5 text-sm hover:bg-earth-100 dark:hover:bg-[#2a221c] rounded transition">Parfums homme</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <a href="{% url 'catalogue' %}?type=ambiance" class="flex items-center gap-1 hover:text-gold-500 transition-colors">
+          Parfums d’ambiance <svg class="w-3 h-3 opacity-60" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+          </a>
+          <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-3 min-w-[260px]">
+            <div class="bg-cream dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] shadow-2xl shadow-black/5 p-2">
+              <a href="{% url 'catalogue' %}?type=voiture" class="block px-4 py-2.5 text-sm hover:bg-earth-100 dark:hover:bg-[#2a221c] rounded transition">Diffuseur voiture</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="{% url 'catalogue' %}?type=musc" class="hover:text-gold-500 transition-colors">Musk</a>
+        <a href="{% url 'catalogue' %}?type=brume" class="hover:text-gold-500 transition-colors">Brumes</a>
+        <a href="{% url 'quiz' %}" class="hover:text-gold-500 transition-colors">Trouver mon parfum</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <a href="{% url 'cart' %}" class="relative inline-flex items-center gap-2 px-4 py-2.5 border border-ink/20 dark:border-[#3a2e26] hover:border-gold-500 hover:text-gold-500 transition rounded-full text-sm font-medium">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.4 12.6a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="9" cy="21" r="1.5"/><circle cx="18" cy="21" r="1.5"/></svg>
+          <span class="hidden sm:inline">Panier</span>
+          {% if cart_count %}<span class="absolute -top-1 -right-1 bg-gold-grad text-white text-[10px] font-semibold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1">{{ cart_count }}</span>{% endif %}
+        </a>
+        <!-- Burger mobile -->
+        <button id="menuBtn" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink/20 dark:border-[#3a2e26]" aria-label="Menu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="hidden lg:hidden pb-5">
+      <nav class="flex flex-col gap-1 text-sm font-medium border-t border-earth-200 dark:border-[#3a2e26] pt-4">
+        <a href="{% url 'catalogue' %}?cat=new" class="px-3 py-2.5 rounded hover:bg-earth-100 dark:hover:bg-[#2a221c]">Nouveautés</a>
+        <a href="{% url 'catalogue' %}?type=parfum" class="px-3 py-2.5 rounded hover:bg-earth-100 dark:hover:bg-[#2a221c]">Parfums</a>
+        <a href="{% url 'catalogue' %}?type=parfum&cat=Femme" class="pl-8 pr-3 py-2 rounded text-ink/70 dark:text-[#b9a899] hover:bg-earth-100 dark:hover:bg-[#2a221c]">· Femme</a>
+        <a href="{% url 'catalogue' %}?type=parfum&cat=Homme" class="pl-8 pr-3 py-2 rounded text-ink/70 dark:text-[#b9a899] hover:bg-earth-100 dark:hover:bg-[#2a221c]">· Homme</a>
+        <a href="{% url 'catalogue' %}?type=ambiance" class="px-3 py-2.5 rounded hover:bg-earth-100 dark:hover:bg-[#2a221c]">Parfums d'ambiance</a>
+        <a href="{% url 'catalogue' %}?type=voiture" class="pl-8 pr-3 py-2 rounded text-ink/70 dark:text-[#b9a899] hover:bg-earth-100 dark:hover:bg-[#2a221c]">· Diffuseur voiture</a>
+        <a href="{% url 'catalogue' %}?type=musc" class="px-3 py-2.5 rounded hover:bg-earth-100 dark:hover:bg-[#2a221c]">Musk</a>
+        <a href="{% url 'catalogue' %}?type=brume" class="px-3 py-2.5 rounded hover:bg-earth-100 dark:hover:bg-[#2a221c]">Brumes</a>
+        <a href="{% url 'quiz' %}" class="px-3 py-2.5 rounded hover:bg-earth-100 dark:hover:bg-[#2a221c]">Trouver mon parfum</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Messages -->
+{% if messages %}
+<div class="max-w-7xl mx-auto px-6 lg:px-8 pt-6">
+  {% for m in messages %}
+  <div class="flex items-start gap-3 p-4 mb-3 border-l-4 {% if 'error' in m.tags %}border-red-500 bg-red-50 dark:bg-red-900/20{% else %}border-gold-500 bg-earth-100 dark:bg-[#2a221c]{% endif %} rounded-r">
+    <svg class="w-5 h-5 shrink-0 mt-0.5 {% if 'error' in m.tags %}text-red-600{% else %}text-gold-500{% endif %}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    <p class="text-sm">{{ m }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<!-- Footer -->
+<footer class="border-t border-earth-200 dark:border-[#3a2e26] mt-24 bg-earth-50 dark:bg-[#211a15]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="lg:col-span-2">
+        <a href="{% url 'home' %}" class="flex items-center gap-3 mb-4">
+          <svg class="w-7 h-9"><use href="#bottle"/></svg>
+          <span class="font-serif text-2xl font-semibold text-earth-500 dark:text-gold-400">Daily Perfume</span>
+        </a>
+        <p class="text-sm text-ink/60 dark:text-[#b9a899] max-w-sm leading-relaxed">
+          Maison de parfums tunisienne. Des fragrances choisies pour leur tenue et leur sillage, livrées partout en Tunisie.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-serif text-lg font-semibold mb-4">Boutique</h4>
+        <ul class="space-y-2 text-sm text-ink/70 dark:text-[#b9a899]">
+          <li><a href="{% url 'catalogue' %}?cat=new" class="hover:text-gold-500 transition">Nouveautés</a></li>
+          <li><a href="{% url 'catalogue' %}?type=parfum" class="hover:text-gold-500 transition">Parfums</a></li>
+          <li><a href="{% url 'catalogue' %}?type=ambiance" class="hover:text-gold-500 transition">Ambiance</a></li>
+          <li><a href="{% url 'quiz' %}" class="hover:text-gold-500 transition">Trouver mon parfum</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif text-lg font-semibold mb-4">Contact</h4>
+        <ul class="space-y-2 text-sm text-ink/70 dark:text-[#b9a899]">
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Paiement à la livraison</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-earth-200 dark:border-[#3a2e26] flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-ink/50 dark:text-[#b9a899]">
+      <p>© {% now "Y" %} Daily Perfume · Tunisie. Tous droits réservés.</p>
+     
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp floating -->
+<a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener"
+   class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 bg-[#1f8f4e] hover:bg-[#16713d] text-white pl-4 pr-5 py-3 rounded-full shadow-xl shadow-green-900/30 transition-all hover:scale-105 font-medium text-sm">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.01a7.94 7.94 0 0 0 5.55-13.56zM12.05 18.5a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.49.65.66-2.43-.16-.25a6.6 6.6 0 1 1 12.24-3.5 6.6 6.6 0 0 1-6.65 6.59zm3.62-4.94c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.63.77-.12.13-.23.15-.43.05-.2-.1-.84-.31-1.6-.99-.6-.53-1-1.19-1.12-1.39-.12-.2-.01-.31.09-.41.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.45-1.08-.62-1.48-.16-.39-.33-.34-.45-.34l-.39-.01c-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.66 0 .98.72 1.93.82 2.06.1.13 1.41 2.15 3.42 3.02.48.21.85.33 1.14.42.48.15.92.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.08-.18-.13-.38-.23z"/></svg>
+  <span class="hidden sm:inline">Conseil WhatsApp</span>
+</a>
+
+<script>
+  document.getElementById('menuBtn')?.addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.toggle('hidden');
+  });
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

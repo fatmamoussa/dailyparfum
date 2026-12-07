@@ -1,0 +1,143 @@
+/* =========================================================
+   DJANGO ADMIN — CHARTE "OR & IVOIRE"
+   (mêmes sélecteurs que l'admin, couleurs harmonisées)
+   ========================================================= */
+
+:root,
+html[data-theme="light"]{
+  /* === Couleurs principales === */
+  --primary:#A67C00;              /* or profond */
+  --secondary:#D4AF37;            /* or lumineux */
+  --accent:#F3D27A;               /* or clair */
+  --primary-fg:#ffffff;
+
+  /* === Texte === */
+  --body-quiet-color:#6B5B4F;     /* taupe */
+  --link-fg:#A67C00;              /* liens or */
+  --link-hover-color:#D4AF37;
+  --link-selected-fg:#A67C00;
+
+  /* === Fil d'Ariane === */
+  --breadcrumbs-bg:#1A1A1A;       /* noir profond */
+  --breadcrumbs-fg:#F3D27A;       /* or clair */
+  --breadcrumbs-link-fg:#ffffff;
+
+  /* === Boutons === */
+  --button-bg:#A67C00;
+  --button-hover-bg:#D4AF37;
+  --default-button-bg:#A67C00;
+  --default-button-hover-bg:#D4AF37;
+
+  /* === Outils objet === */
+  --object-tools-bg:#A67C00;
+  --object-tools-hover-bg:#D4AF37;
+
+  /* === Lignes / bordures === */
+  --selected-row:#FBF3DD;         /* ivoire doré */
+  --hairline-color:#E8DFD0;
+  --border-color:#E8DFD0;
+
+  /* === Header === */
+  --header-bg:#1A1A1A;            /* noir profond */
+  --header-color:#F3D27A;         /* or clair */
+  --header-link-color:#ffffff;
+
+  /* === Modules === */
+  --module-bg:#FAF6EF;            /* ivoire chaud */
+}
+
+/* ===== HEADER ===== */
+#header{
+  background:linear-gradient(90deg,#1A1A1A 0%,#2B2418 60%,#A67C00 100%);
+}
+#site-name a{
+  font-family:"Cormorant Garamond","Times New Roman",serif;
+  font-size:1.7rem;
+  letter-spacing:.04em;
+  font-weight:600;
+  color:#F3D27A;
+}
+
+/* ===== MODULES (titres de sections) ===== */
+.module h2,
+.module caption,
+.inline-group h2{
+  background:linear-gradient(90deg,#A67C00,#D4AF37);
+  color:#fff;
+}
+.module h2 a,
+.module caption a{color:#fff}
+
+/* ===== BOUTONS arrondis ===== */
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button{
+  border-radius:20px;
+  background:linear-gradient(90deg,#A67C00,#D4AF37);
+  color:#fff;
+  transition:filter .25s ease, box-shadow .25s ease;
+}
+.button:hover,
+input[type=submit]:hover,
+input[type=button]:hover,
+.submit-row input:hover,
+a.button:hover{
+  filter:brightness(1.05);
+  box-shadow:0 6px 18px rgba(166,124,0,.3);
+}
+
+/* ===== BARRE D'ACTIONS EN BAS ===== */
+.submit-row{
+  background:#FAF6EF;
+  border-radius:8px;
+  border:1px solid #E8DFD0;
+}
+
+/* ===== PAGINATION ===== */
+.paginator a:link,
+.paginator a:visited{
+  background:#A67C00;
+  color:#fff;
+  border-radius:6px;
+}
+.paginator a:hover{
+  background:#D4AF37;
+}
+
+/* ===== FILTRES LATÉRAUX ===== */
+#changelist-filter h3{
+  color:#A67C00;
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.1rem;
+}
+#changelist-filter li.selected a{
+  color:#D4AF37;
+  font-weight:600;
+}
+
+/* ===== SURVOL DES LIGNES DE TABLE ===== */
+tr:hover td{
+  background:#FBF3DD;
+}
+
+/* ===== LIENS GÉNÉRAUX ===== */
+a:link, a:visited{color:#A67C00}
+a:hover{color:#D4AF37}
+
+/* ===== BREADCRUMBS ===== */
+div.breadcrumbs{
+  background:var(--breadcrumbs-bg);
+  color:var(--breadcrumbs-fg);
+}
+div.breadcrumbs a{color:var(--breadcrumbs-link-fg)}
+div.breadcrumbs a:hover{color:#F3D27A}
+
+/* ===== HEADER LINKS ===== */
+#header a:link,
+#header a:visited{color:var(--header-link-color)}
+#header a:hover{color:#F3D27A}
+
+/* ===== MODULES (fond) ===== */
+.module{background:var(--module-bg)}

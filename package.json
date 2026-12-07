@@ -1,0 +1,16 @@
+{
+  "name": "dailyperfume",
+  "version": "1.0.0",
+  "description": "## Lancer en local ```bash python -m venv venv && source venv/bin/activate     # Windows : venv\\Scripts\\activate pip install -r requirements.txt python manage.py migrate python manage.py seed              # 8 parfums d'exemple (optionnel) python manage.py createsuperuser   # compte pour l'administration python manage.py runserver ``` - Boutique : http://127.0.0.1:8000/ - Administration (stock, prix, commandes) : http://127.0.0.1:8000/admin/",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i ./static/shop/input.css -o ./static/shop/style.css --minify",
+  "watch:css": "tailwindcss -i ./static/shop/input.css -o ./static/shop/style.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^4.3.5"
+  }
+}

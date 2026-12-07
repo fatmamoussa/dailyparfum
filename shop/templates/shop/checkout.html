@@ -1,0 +1,39 @@
+{% extends "shop/base.html" %}
+{% block title %}Commande — Daily Perfume{% endblock %}
+{% block content %}
+
+<div class="max-w-2xl mx-auto px-6 lg:px-8 py-12">
+  <div class="mb-10">
+    <span class="text-xs font-medium tracking-[0.2em] uppercase text-gold-500">Étape 2/2</span>
+    <h1 class="font-serif text-4xl lg:text-5xl font-medium mt-2">Finaliser la commande</h1>
+    <p class="text-sm text-ink/60 dark:text-[#b9a899] mt-2">Paiement à la livraison</p>
+  </div>
+
+  <form method="post" class="bg-earth-50 dark:bg-[#211a15] border border-earth-200 dark:border-[#3a2e26] p-6 lg:p-8 space-y-5">
+    {% csrf_token %}
+    {% for f in form %}
+    <div>
+      <label for="{{ f.id_for_label }}" class="block text-sm font-medium mb-2">
+        {{ f.label }}{% if f.field.required %}<span class="text-red-600 font-bold ml-0.5">*</span>{% endif %}
+      </label>
+      <div class="[&_input]:w-full [&_input]:px-4 [&_input]:py-3 [&_input]:bg-cream dark:[&_input]:bg-[#16110e] [&_input]:border [&_input]:border-earth-200 dark:[&_input]:border-[#3a2e26] [&_input]:rounded-sm [&_input]:text-sm [&_input]:focus:border-gold-500 [&_input]:focus:ring-2 [&_input]:focus:ring-gold-500/20 [&_input]:outline-none [&_input]:transition [&_select]:w-full [&_select]:px-4 [&_select]:py-3 [&_select]:bg-cream dark:[&_select]:bg-[#16110e] [&_select]:border [&_select]:border-earth-200 dark:[&_select]:border-[#3a2e26] [&_select]:rounded-sm [&_select]:text-sm [&_select]:focus:border-gold-500 [&_select]:focus:ring-2 [&_select]:focus:ring-gold-500/20 [&_select]:outline-none [&_select]:transition [&_textarea]:w-full [&_textarea]:px-4 [&_textarea]:py-3 [&_textarea]:bg-cream dark:[&_textarea]:bg-[#16110e] [&_textarea]:border [&_textarea]:border-earth-200 dark:[&_textarea]:border-[#3a2e26] [&_textarea]:rounded-sm [&_textarea]:text-sm [&_textarea]:focus:border-gold-500 [&_textarea]:focus:ring-2 [&_textarea]:focus:ring-gold-500/20 [&_textarea]:outline-none [&_textarea]:transition">
+        {{ f }}
+      </div>
+      {% for e in f.errors %}<p class="text-red-600 text-xs mt-1.5">{{ e }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="flex justify-between items-center pt-5 border-t border-earth-200 dark:border-[#3a2e26]">
+      <span class="font-serif text-lg font-medium">Total à payer</span>
+      <span class="font-serif text-2xl font-semibold text-earth-500 dark:text-gold-400">{{ total|floatformat:"-2" }} DT</span>
+    </div>
+
+    <button class="w-full inline-flex items-center justify-center gap-2 bg-gold-grad hover:opacity-90 text-white font-medium px-8 py-4 rounded-full transition shadow-lg shadow-earth-500/20">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+      Confirmer la commande
+    </button>
+
+
+  </form>
+</div>
+{% endblock %}
