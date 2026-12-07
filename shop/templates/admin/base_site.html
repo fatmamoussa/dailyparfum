@@ -9,30 +9,11 @@
 {% endblock %}
 
 {% block branding %}
-  <!-- Le logo SVG -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="g-admin" x1="0" x2="1">
-        <stop offset="0" stop-color="#8a3b1e"/><stop offset=".35" stop-color="#c77a2e"/>
-        <stop offset=".55" stop-color="#f0b060"/><stop offset=".8" stop-color="#b8651f"/>
-        <stop offset="1" stop-color="#8a3b1e"/>
-      </linearGradient>
-    </defs>
-    <symbol id="bottle-admin" viewBox="0 0 100 130">
-      <rect x="30" y="2" width="40" height="10" fill="url(#g-admin)"/>
-      <rect x="22" y="18" width="14" height="10" fill="url(#g-admin)"/>
-      <rect x="64" y="18" width="14" height="10" fill="url(#g-admin)"/>
-      <path d="M4 34h92v90H80V50H24v74H4z" fill="url(#g-admin)"/>
-      <path d="M32 58h52v40H52V88h20V66H40v34H32z" fill="url(#g-admin)"/>
-    </symbol>
-  </svg>
-
-  <!-- En-tête de l'admin -->
   <div id="site-name">
     <h1>
       <a href="{% url 'admin:index' %}">
-        <svg class="admin-logo"><use href="#bottle-admin"/></svg>
-        Daily Perfume 
+        <img src="{% static 'shop/logo.png' %}" alt="Daily Perfume" class="admin-logo">
+        Daily Perfume
         <span class="admin-subtitle">| Administration</span>
       </a>
     </h1>

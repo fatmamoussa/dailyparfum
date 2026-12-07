@@ -1,198 +1,572 @@
 /* ==========================================================================
-   DAILY PERFUME - CUSTOM ADMIN CSS (Correction finale des textes clairs)
+   DAILY PERFUME — ADMIN CSS COMPLET
+   Charte : terre cuite / or / ivoire — cohérente avec la vitrine
+   Compatible Django 4.x / 5.x / 6.x
    ========================================================================== */
 
+/* =========================================================
+   1. VARIABLES (mode clair par défaut)
+   ========================================================= */
 :root {
-    --dp-gold: #b8860b;
-    --dp-text-main: #222222; /* Gris très foncé / Noir */
-    --dp-bg-main: #ffffff;
-    --dp-border: #e5e7eb;
+  --dp-gold:        #b8860b;   /* or profond (liens, accents) */
+  --dp-gold-light:  #f0b060;   /* or clair */
+  --dp-terracotta:  #8a3b1e;   /* terre cuite */
+  --dp-text-main:   #1c1511;   /* encre (texte principal) */
+  --dp-text-mute:   #6d5f55;   /* taupe (texte secondaire) */
+  --dp-bg-main:     #ffffff;
+  --dp-bg-soft:     #faf5ef;   /* ivoire */
+  --dp-bg-hover:    #fbf3dd;   /* ivoire doré (hover ligne) */
+  --dp-border:      #eadfd3;   /* séparateurs */
+  --dp-danger:      #dc2626;
+  --dp-success:     #16a34a;
 }
 
+/* =========================================================
+   2. BASE
+   ========================================================= */
 body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #fcfcfc;
-    color: var(--dp-text-main) !important;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-color: #fcfcfc;
+  color: var(--dp-text-main) !important;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-/* ==========================================================================
-   1. CORRECTION DU MENU LATÉRAL (Le problème de ta capture)
-   ========================================================================== */
-   
-/* Titres "AUTHENTIFICATION ET AUTORISATION" et "BOUTIQUE" */
-#nav-sidebar .module caption, 
-#nav-sidebar .module th, 
-#nav-sidebar .module h2 {
-    background: #f4f4f4 !important; /* Fond gris très clair */
-    color: var(--dp-text-main) !important; /* Texte foncé (Noir) */
-    font-weight: 700 !important;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
+a { color: var(--dp-gold); text-decoration: none; }
+a:hover { color: var(--dp-terracotta); }
 
-/* On s'assure que tous les liens du menu de gauche sont foncés */
-#nav-sidebar a {
-    color: var(--dp-text-main) !important;
-    text-decoration: none;
-}
-
-/* Effet visuel quand on est sur la page en cours (ex: Parfums) */
-#nav-sidebar .current-model a {
-    color: var(--dp-gold) !important;
-    font-weight: bold;
-}
-
-/* ==========================================================================
-   2. EN-TÊTE (HEADER) ET LOGO
-   ========================================================================== */
+/* =========================================================
+   3. HEADER (bandeau supérieur)
+   ========================================================= */
 #header {
-    background: var(--dp-bg-main) !important;
-    color: var(--dp-text-main) !important;
-    border-bottom: 2px solid var(--dp-gold);
-    padding: 15px 40px;
+  background: var(--dp-bg-main) !important;
+  color: var(--dp-text-main) !important;
+  border-bottom: 2px solid var(--dp-gold);
+  padding: 12px 40px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
 }
 
-#header * {
-    color: var(--dp-text-main);
-}
+#header * { color: var(--dp-text-main); }
 
 #site-name {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 #site-name h1 {
-    margin: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 #site-name h1 a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--dp-text-main) !important;
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dp-text-main) !important;
+  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .admin-logo {
-    width: 24px;
-    height: 32px;
+  height: 36px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
 }
 
 .admin-subtitle {
-    font-size: 14px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    color: #555 !important;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: var(--dp-text-mute) !important;
+  margin-left: 4px;
 }
 
 .admin-view-site {
-    color: var(--dp-gold) !important;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
+  color: var(--dp-gold) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid var(--dp-border);
+  border-radius: 20px;
+  transition: all .2s ease;
+}
+.admin-view-site:hover {
+  background: var(--dp-bg-hover);
+  border-color: var(--dp-gold);
 }
 
 #user-tools {
-    color: #444 !important;
-    font-weight: 500;
+  color: var(--dp-text-mute) !important;
+  font-weight: 500;
+  font-size: 13px;
 }
 #user-tools a {
-    color: var(--dp-gold) !important;
-    text-decoration: none;
+  color: var(--dp-gold) !important;
+  text-decoration: none;
 }
+#user-tools a:hover { text-decoration: underline; }
 
-/* ==========================================================================
-   3. CONTENU PRINCIPAL & TABLEAUX
-   ========================================================================== */
+/* =========================================================
+   4. FIL D'ARIANE
+   ========================================================= */
+div.breadcrumbs {
+  background: var(--dp-bg-soft) !important;
+  color: var(--dp-text-mute) !important;
+  padding: 10px 40px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--dp-border);
+}
+div.breadcrumbs a { color: var(--dp-gold); }
+div.breadcrumbs a:hover { color: var(--dp-terracotta); }
+
+/* =========================================================
+   5. CONTENU PRINCIPAL
+   ========================================================= */
 #content {
-    padding: 20px 40px;
+  padding: 24px 40px;
+  max-width: 1400px;
 }
 
 #content h1 {
-    color: var(--dp-gold) !important;
-    font-family: 'Playfair Display', serif;
-    font-size: 28px !important;
+  color: var(--dp-gold) !important;
+  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  font-size: 26px !important;
+  font-weight: 700;
+  margin-bottom: 20px;
 }
 
-/* Titres des blocs dans la page principale */
-.module caption, 
-.module h2, 
-.inline-group h2 {
-    background: #f4f4f4 !important; 
-    color: var(--dp-text-main) !important;
-    border-bottom: 1px solid var(--dp-border) !important;
-    padding: 12px 15px;
-    font-size: 14px;
-    font-weight: 700;
+#content h2 {
+  color: var(--dp-text-main) !important;
+  font-size: 18px;
+  font-weight: 600;
 }
 
+/* =========================================================
+   6. MENU LATÉRAL (sidebar)
+   ========================================================= */
+#nav-sidebar {
+  background: var(--dp-bg-main) !important;
+  border-right: 1px solid var(--dp-border);
+}
+
+#nav-sidebar .module caption,
+#nav-sidebar .module th,
+#nav-sidebar .module h2 {
+  background: var(--dp-bg-soft) !important;
+  color: var(--dp-text-main) !important;
+  font-weight: 700 !important;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--dp-border);
+}
+
+#nav-sidebar a {
+  color: var(--dp-text-main) !important;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+#nav-sidebar a:hover {
+  background: var(--dp-bg-hover);
+  color: var(--dp-gold) !important;
+}
+
+#nav-sidebar .current-model a,
+#nav-sidebar .current-app a {
+  color: var(--dp-gold) !important;
+  font-weight: 700;
+  background: var(--dp-bg-hover);
+}
+
+/* =========================================================
+   7. MODULES (blocs de contenu)
+   ========================================================= */
 .module {
-    background: var(--dp-bg-main);
-    border-radius: 6px;
-    border: 1px solid var(--dp-border);
-    margin-bottom: 25px;
-    overflow: hidden;
+  background: var(--dp-bg-main);
+  border-radius: 8px;
+  border: 1px solid var(--dp-border);
+  margin-bottom: 25px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,.03);
 }
 
-/* Forcer les textes des tableaux et des filtres à droite à être foncés */
-#changelist table tbody td, 
+.module caption,
+.module h2,
+.inline-group h2 {
+  background: var(--dp-bg-soft) !important;
+  color: var(--dp-text-main) !important;
+  border-bottom: 1px solid var(--dp-border) !important;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   8. TABLEAUX (liste des objets)
+   ========================================================= */
+#changelist table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#changelist table thead th {
+  background: var(--dp-bg-soft) !important;
+  color: var(--dp-text-main) !important;
+  border-bottom: 2px solid var(--dp-border) !important;
+  padding: 12px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+
+#changelist table thead th a { color: var(--dp-text-main) !important; }
+#changelist table thead th a:hover { color: var(--dp-gold) !important; }
+
+#changelist table tbody td,
 #changelist table tbody th,
-#changelist table thead th,
 .module table tbody td,
-.module table tbody th,
-#changelist-filter h2,
-#changelist-filter h3,
-#changelist-filter li a {
-    color: var(--dp-text-main) !important;
-    border-bottom: 1px solid var(--dp-border);
+.module table tbody th {
+  color: var(--dp-text-main) !important;
+  border-bottom: 1px solid var(--dp-border);
+  padding: 12px 10px;
+  font-size: 13px;
 }
 
-/* Les liens (noms des parfums, filtres) en doré */
-#changelist table tbody a, 
+#changelist table tbody tr:hover td,
+#changelist table tbody tr:hover th,
+tr:hover td {
+  background: var(--dp-bg-hover) !important;
+}
+
+#changelist table tbody tr.selected td {
+  background: rgba(240,176,96,.20) !important;
+}
+
+/* Liens dans les tableaux */
+#changelist table tbody a,
 .module table tbody a,
-#changelist-filter li.selected a,
 #content .module a {
-    color: var(--dp-gold) !important;
-    font-weight: 600;
-    text-decoration: none;
+  color: var(--dp-gold) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+#changelist table tbody a:hover,
+.module table tbody a:hover {
+  text-decoration: underline;
 }
 
-/* ==========================================================================
-   4. BOUTONS & FORMULAIRES
-   ========================================================================== */
-.button, input[type=submit], input[type=button], .submit-row input, a.button {
-    background: var(--dp-gold) !important;
-    color: #ffffff !important; /* Le seul endroit où on garde du blanc */
-    border-radius: 4px;
-    padding: 10px 20px;
-    font-weight: 500;
-    border: none;
-    cursor: pointer;
+/* =========================================================
+   9. FILTRES LATÉRAUX
+   ========================================================= */
+#changelist-filter {
+  background: var(--dp-bg-main);
+  border-left: 1px solid var(--dp-border);
 }
 
-.deletelink {
-    background: #dc2626 !important;
-    color: #ffffff !important;
+#changelist-filter h2 {
+  background: var(--dp-text-main) !important;
+  color: var(--dp-gold-light) !important;
+  padding: 12px 15px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin: 0;
 }
 
-input[type=text], input[type=password], input[type=email], input[type=url], 
-input[type=number], textarea, select, .vTextField {
+#changelist-filter h3 {
+  color: var(--dp-gold) !important;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 15px 6px;
+  margin: 0;
+}
+
+#changelist-filter li a {
+  color: var(--dp-text-main) !important;
+  padding: 6px 15px;
+  display: block;
+  font-size: 13px;
+  text-decoration: none;
+}
+#changelist-filter li a:hover {
+  background: var(--dp-bg-hover);
+  color: var(--dp-gold) !important;
+}
+
+#changelist-filter li.selected {
+  background: rgba(240,176,96,.15);
+  border-left: 3px solid var(--dp-gold);
+}
+#changelist-filter li.selected a {
+  color: var(--dp-gold) !important;
+  font-weight: 700;
+}
+
+/* =========================================================
+   10. BOUTONS
+   ========================================================= */
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+  background: var(--dp-gold) !important;
+  color: #ffffff !important;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-weight: 500;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition: all .2s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.button:hover,
+input[type=submit]:hover,
+input[type=button]:hover,
+.submit-row input:hover,
+a.button:hover {
+  background: var(--dp-terracotta) !important;
+  box-shadow: 0 4px 12px rgba(184,134,11,.25);
+  transform: translateY(-1px);
+}
+
+/* Boutons secondaires (Annuler, Fermer) */
+.button.default,
+input[type=submit].default {
+  background: var(--dp-gold) !important;
+}
+
+/* Bouton supprimer */
+.deletelink,
+.submit-row input[name="_delete"],
+.submit-row a.deletelink {
+  background: var(--dp-danger) !important;
+  color: #fff !important;
+}
+.deletelink:hover { background: #b91c1c !important; }
+
+/* =========================================================
+   11. FORMULAIRES
+   ========================================================= */
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=url],
+input[type=number],
+input[type=tel],
+textarea,
+select,
+.vTextField {
+  background: var(--dp-bg-main) !important;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--dp-text-main) !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+input[type=text]:focus,
+input[type=password]:focus,
+input[type=email]:focus,
+input[type=url]:focus,
+input[type=number]:focus,
+input[type=tel]:focus,
+textarea:focus,
+select:focus,
+.vTextField:focus {
+  border-color: var(--dp-gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,.15);
+  outline: none;
+}
+
+/* Labels */
+.form-row label,
+.aligned label {
+  color: var(--dp-text-main) !important;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Champs obligatoires */
+.form-row .required label::after,
+.aligned .required label::after {
+  content: " *";
+  color: var(--dp-danger);
+  font-weight: 700;
+}
+
+/* Aide / erreurs */
+.help, .helptext {
+  color: var(--dp-text-mute) !important;
+  font-size: 12px;
+  font-style: italic;
+}
+.errorlist {
+  color: var(--dp-danger) !important;
+  font-size: 12px;
+  padding: 0;
+  margin: 4px 0 0;
+  list-style: none;
+}
+
+/* =========================================================
+   12. BARRE D'ACTIONS (submit-row)
+   ========================================================= */
+.submit-row {
+  background: var(--dp-bg-soft) !important;
+  border: 1px solid var(--dp-border);
+  border-radius: 8px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+
+/* =========================================================
+   13. PAGINATION
+   ========================================================= */
+.paginator {
+  background: var(--dp-bg-soft);
+  border: 1px solid var(--dp-border);
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 13px;
+}
+
+.paginator a:link,
+.paginator a:visited {
+  background: var(--dp-gold);
+  color: #fff !important;
+  border-radius: 6px;
+  padding: 5px 12px;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.paginator a:hover { background: var(--dp-terracotta); }
+
+.paginator .this-page {
+  background: var(--dp-gold-light);
+  color: var(--dp-text-main) !important;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   14. MESSAGES (success, warning, error)
+   ========================================================= */
+.messagelist { padding: 0; margin: 15px 0; list-style: none; }
+
+.messagelist li {
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  border-left: 4px solid;
+  margin-bottom: 8px;
+}
+
+.messagelist li.success { background: #f0fdf4; border-color: var(--dp-success); color: #14532d; }
+.messagelist li.warning { background: #fffbeb; border-color: var(--dp-gold-light); color: #78350f; }
+.messagelist li.error   { background: #fef2f2; border-color: var(--dp-danger); color: #7f1d1d; }
+.messagelist li.info    { background: #eff6ff; border-color: #3b82f6; color: #1e3a8a; }
+
+/* =========================================================
+   15. LOGIN (page de connexion)
+   ========================================================= */
+.login {
+  background: var(--dp-bg-soft) !important;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+.login .form-row {
+  margin-bottom: 15px;
+}
+
+.login .submit-row {
+  background: transparent !important;
+  border: none;
+  padding: 0;
+}
+
+/* =========================================================
+   16. SCROLLBAR
+   ========================================================= */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--dp-gold); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--dp-terracotta); }
+::-webkit-scrollbar-track { background: var(--dp-bg-soft); }
+
+/* =========================================================
+   17. DARK MODE (préférence système)
+   ========================================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dp-text-main: #f6ece2;
+    --dp-text-mute: #b9a899;
+    --dp-bg-main:   #211a15;
+    --dp-bg-soft:   #1c1511;
+    --dp-bg-hover:  #2a221c;
+    --dp-border:    #3a2e26;
+    --dp-gold:      #f0b060;
+  }
+
+  body { background: #16110e; color: var(--dp-text-main) !important; }
+
+  #header { background: var(--dp-bg-main) !important; }
+
+  #changelist-filter h2 {
+    background: #16110e !important;
+    color: var(--dp-gold-light) !important;
+  }
+
+  input[type=text], input[type=password], input[type=email],
+  input[type=url], input[type=number], input[type=tel],
+  textarea, select, .vTextField {
     background: var(--dp-bg-main) !important;
-    border: 1px solid #d1d5db;
-    border-radius: 4px;
-    padding: 10px;
-    font-size: 14px;
+    border-color: #3a2e26;
     color: var(--dp-text-main) !important;
+  }
+
+  .messagelist li.success { background: #052e16; color: #86efac; }
+  .messagelist li.warning { background: #422006; color: #fcd34d; }
+  .messagelist li.error   { background: #450a0a; color: #fca5a5; }
+  .messagelist li.info    { background: #172554; color: #93c5fd; }
 }
 
-input[type=text]:focus, input[type=password]:focus, input[type=email]:focus, 
-input[type=url]:focus, input[type=number]:focus, textarea:focus, select:focus, .vTextField:focus {
-    border-color: var(--dp-gold);
-    outline: none;
+/* =========================================================
+   18. RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  #header { padding: 10px 20px; }
+  #content { padding: 20px; }
+  div.breadcrumbs { padding: 8px 20px; }
+}
+
+@media (max-width: 767px) {
+  #site-name h1 a { font-size: 18px; gap: 8px; }
+  .admin-logo { height: 28px; }
+  .admin-subtitle { display: none; }
+  #content h1 { font-size: 22px !important; }
+  .submit-row { padding: 12px; }
+  .button, input[type=submit], input[type=button] {
+    width: 100%;
+    margin-bottom: 8px;
+  }
 }
